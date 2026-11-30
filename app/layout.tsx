@@ -9,7 +9,8 @@ import { LANG_STORAGE_KEY } from "@/i18n/config";
 import { Providers } from "@/components/layout/Providers";
 
 export const metadata: Metadata = {
-  ...(site.url ? { metadataBase: new URL(site.url), alternates: { canonical: "/" } } : {}),
+  // Absolute URLs: site.url may contain a sub-path (GitHub Pages project site).
+  ...(site.url ? { metadataBase: new URL(`${site.url}/`), alternates: { canonical: `${site.url}/` } } : {}),
   title: seo.title,
   description: seo.description,
   applicationName: "Алтын Болашақ",
@@ -23,13 +24,13 @@ export const metadata: Metadata = {
     title: seo.title,
     description: seo.description,
     // Absolute OG image URLs need the real domain: set `url` in config/site.ts.
-    ...(site.url ? { url: "/", images: [{ url: assetPath("/og-image.png"), width: 1200, height: 630, alt: "«Алтын Болашақ» балабақшасы" }] } : {}),
+    ...(site.url ? { url: `${site.url}/`, images: [{ url: `${site.url}/og-image.png`, width: 1200, height: 630, alt: "«Алтын Болашақ» балабақшасы" }] } : {}),
   },
   twitter: {
     card: "summary_large_image",
     title: seo.title,
     description: seo.description,
-    ...(site.url ? { images: [assetPath("/og-image.png")] } : {}),
+    ...(site.url ? { images: [`${site.url}/og-image.png`] } : {}),
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false },

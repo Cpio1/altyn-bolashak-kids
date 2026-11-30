@@ -64,7 +64,34 @@ export const documents: SiteDocument[] = [
 canonical и картинка для соцсетей (`public/og-image.png`).
 Иконки и OG-картинку можно перегенерировать: `node scripts/generate-icons.mjs`.
 
-## Публикация
+## Публикация на GitHub Pages (автоматически)
+
+Workflow `.github/workflows/deploy.yml` собирает и публикует сайт при каждом push в `main`,
+а также вручную (Actions → «Deploy to GitHub Pages» → Run workflow).
+
+**Один раз** в репозитории: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+Адрес: https://cpio1.github.io/altyn-bolashak-kids/
+
+`basePath` и адрес сайта не захардкожены: шаг `actions/configure-pages` сам сообщает,
+где опубликован сайт, и передаёт это в сборку (`NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_SITE_URL`):
+
+| Где опубликован | basePath | Пример путей |
+|---|---|---|
+| `cpio1.github.io/altyn-bolashak-kids` | `/altyn-bolashak-kids` | `/altyn-bolashak-kids/_next/...` |
+| Свой домен (`altynbolashak.edu.kz`) | пусто | `/_next/...` |
+
+### Подключение собственного домена
+
+1. Settings → Pages → Custom domain → введите домен и сохраните (GitHub создаст CNAME на своей стороне).
+2. У регистратора домена добавьте DNS-записи по инструкции GitHub
+   (для поддомена — `CNAME` на `cpio1.github.io`, для корневого домена — `A`-записи GitHub Pages).
+3. Перезапустите workflow (Run workflow). `basePath` станет пустым автоматически,
+   CSS, JS, шрифты и фото будут грузиться от корня домена — менять код не нужно.
+
+Node.js: проект требует ≥ 20.9 (Next.js 16); в CI используется версия из `.nvmrc` (22 LTS).
+
+## Публикация на обычном хостинге
 
 1. `npm run build`
 2. Загрузите **содержимое** папки `out/` в корень сайта (`public_html`, `www`, `htdocs` и т. п.) по FTP / в файловом менеджере хостинга.

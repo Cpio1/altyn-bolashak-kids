@@ -5,8 +5,13 @@
  */
 export const site = {
   name: "Алтын Болашақ",
-  /** Основной домен сайта, например "https://altynbolashak.edu.kz". Нужен для sitemap и Open Graph. */
-  url: "" as string,
+  /**
+   * Полный адрес сайта без слэша в конце. Нужен для sitemap, canonical и Open Graph.
+   * В GitHub Actions подставляется автоматически (NEXT_PUBLIC_SITE_URL), например
+   * "https://cpio1.github.io/altyn-bolashak-kids" или "https://altynbolashak.edu.kz".
+   * Для другого хостинга можно указать адрес прямо здесь вместо переменной.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/+$/, "") as string,
 
   phone: {
     display: "+7 702 135 9825",
