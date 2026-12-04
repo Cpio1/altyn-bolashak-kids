@@ -52,19 +52,22 @@ function Facts() {
 
 function Frame({ className, mobile }: { className?: string; mobile?: boolean }) {
   const { t } = useLanguage();
+  const photo = sectionPhotos.about;
+  // The small mobile frame only needs the lighter preview.
+  const shown = photo && mobile && photo.thumb ? { ...photo, src: photo.thumb } : photo;
   return (
     <div className={cn("relative isolate", className)}>
-      <div aria-hidden="true" className="shape-blob-b absolute inset-0 -z-10 translate-x-3 translate-y-3 bg-gold-200 lg:translate-x-5 lg:translate-y-5" />
-      <div aria-hidden="true" className="bg-dots-gold absolute -top-4 -left-4 -z-10 h-24 w-24 rounded-full lg:h-32 lg:w-32" />
-      <div className={cn("shape-blob-a relative h-full w-full overflow-hidden bg-cream ring-[6px] ring-white shadow-card")}>
+      <div aria-hidden="true" className="shape-blob-b absolute inset-0 -z-10 translate-x-2 translate-y-2 bg-gold-200 md:translate-x-3 md:translate-y-3 lg:translate-x-5 lg:translate-y-5" />
+      <div aria-hidden="true" className="bg-dots-gold absolute -top-3 -left-3 -z-10 h-16 w-16 rounded-full md:-top-4 md:-left-4 md:h-24 md:w-24 lg:h-32 lg:w-32" />
+      <div className={cn("shape-blob-a relative h-full w-full overflow-hidden bg-cream shadow-card", mobile ? "ring-4 md:ring-[6px]" : "ring-[6px]", "ring-white")}>
         <SectionPhoto
-          photo={sectionPhotos.about}
-          sizes={mobile ? "100vw" : "(min-width: 1280px) 480px, 40vw"}
+          photo={shown}
+          sizes={mobile ? "(min-width: 768px) 300px, 150px" : "(min-width: 1280px) 420px, 34vw"}
           fallback={<AboutScene label={t.hero.illustrationLabel} className="absolute inset-0 h-full w-full" />}
         />
       </div>
-      <span aria-hidden="true" className="absolute -right-2 bottom-6 grid h-12 w-12 place-items-center rounded-full bg-white text-teal-500 shadow-soft lg:-right-4 lg:h-16 lg:w-16">
-        <Shanyrak className="anim-spin-slow h-8 w-8 lg:h-10 lg:w-10" />
+      <span aria-hidden="true" className="absolute -right-3 bottom-1 grid h-9 w-9 place-items-center rounded-full bg-white text-teal-500 shadow-soft md:bottom-6 md:h-12 md:w-12 lg:-right-4 lg:h-16 lg:w-16">
+        <Shanyrak className="anim-spin-slow h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10" />
       </span>
     </div>
   );
@@ -99,7 +102,7 @@ export function About() {
     >
       {/* Desktop */}
       <div className="hidden grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-12 lg:grid xl:gap-16">
-        <Reveal variant="left" className="mx-auto aspect-square w-full max-w-[460px]">
+        <Reveal variant="left" className="mx-auto aspect-[3/4] h-[min(500px,calc(100svh-var(--header-h)-10rem))] max-w-full">
           <Frame className="h-full w-full" />
         </Reveal>
         <div className="min-w-0">
@@ -122,8 +125,9 @@ export function About() {
       {/* Mobile / tablet */}
       <div className="lg:hidden">
         <SectionHeading id="about-m" eyebrow={t.about.eyebrow} title={t.about.title} mascot="boy" />
-        <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-8">
-          <Reveal className="mx-auto aspect-[4/3] w-full max-w-[420px] md:aspect-square">
+        {/* Phone: a compact portrait photo with the text flowing around it; tablet: two columns. */}
+        <div className="mt-5 flow-root md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center md:gap-8">
+          <Reveal className="float-left mt-1 mr-5 mb-3 aspect-[3/4] w-[clamp(100px,30vw,150px)] md:float-none md:mx-auto md:my-0 md:w-full md:max-w-[300px]">
             <Frame mobile className="h-full w-full" />
           </Reveal>
           <div>

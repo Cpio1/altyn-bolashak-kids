@@ -60,7 +60,14 @@ export const sectionPhotos: { hero: Photo | null; about: Photo | null } = {
     alt: { kk: "«Алтын Болашақ» балабақшасының ғимараты", ru: "Здание детского сада «Алтын Болашақ»" },
     position: "50% 52%",
   },
-  about: null,
+  about: {
+    src: "/images/gallery/main-page2.webp",
+    thumb: "/images/gallery/main-page2-thumb.webp",
+    width: 900,
+    height: 1600,
+    alt: { kk: "Балабақшаның кіреберісі", ru: "Вход в детский сад" },
+    position: "50% 22%",
+  },
 };
 
 /* ------------------------------------------------------------------ */
