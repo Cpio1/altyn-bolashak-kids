@@ -103,8 +103,10 @@ export const ru: Dictionary = {
   gallery: {
     eyebrow: "Наша жизнь",
     title: "Галерея",
-    showAll: "Все фотографии",
-    showLess: "Свернуть",
+    prevPage: "Предыдущие фото",
+    nextPage: "Следующие фото",
+    page: (i: number, n: number) => `Страница ${i} из ${n}`,
+    toPage: (i: number) => `Страница ${i}`,
     open: "Увеличить фото",
     close: "Закрыть",
     prev: "Предыдущее фото",

@@ -104,8 +104,10 @@ export const kk = {
   gallery: {
     eyebrow: "Біздің күнделікті өміріміз",
     title: "Галерея",
-    showAll: "Барлық суреттер",
-    showLess: "Жасыру",
+    prevPage: "Алдыңғы суреттер",
+    nextPage: "Келесі суреттер",
+    page: (i: number, n: number) => `${n} беттің ${i}-беті`,
+    toPage: (i: number) => `${i}-бет`,
     open: "Суретті үлкейту",
     close: "Жабу",
     prev: "Алдыңғы сурет",

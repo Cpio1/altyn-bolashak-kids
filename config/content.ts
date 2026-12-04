@@ -36,6 +36,8 @@ export const groups: Group[] = [
 export type Photo = {
   /** Путь от папки public, например "/images/hero/building.webp" */
   src: string;
+  /** Облегчённое превью для сетки галереи (полное фото открывается в просмотре). */
+  thumb?: string;
   width: number;
   height: number;
   alt: Localized;
@@ -51,7 +53,13 @@ export type Photo = {
  *         alt: { kk: "Балабақша ғимараты", ru: "Здание детского сада" } }
  */
 export const sectionPhotos: { hero: Photo | null; about: Photo | null } = {
-  hero: null,
+  hero: {
+    src: "/images/hero/main-page.webp",
+    width: 900,
+    height: 1600,
+    alt: { kk: "«Алтын Болашақ» балабақшасының ғимараты", ru: "Здание детского сада «Алтын Болашақ»" },
+    position: "50% 52%",
+  },
   about: null,
 };
 
@@ -71,13 +79,116 @@ export type GalleryCategory =
 export type GalleryPhoto = Photo & { category?: GalleryCategory };
 
 /**
- * Реальные фотографии детского сада (положите файлы в public/images/gallery/).
- * Пример:
- * { src: "/images/gallery/playroom-1.webp", width: 1200, height: 900,
- *   category: "playroom",
- *   alt: { kk: "Ойын бөлмесі", ru: "Игровая комната" } },
+ * Реальные фотографии детского сада. Оригиналы лежат в assets-src/gallery/,
+ * команда `npm run images` создаёт из них WebP и превью "-thumb" в public/images/gallery/.
  */
-export const gallery: GalleryPhoto[] = [];
+export const gallery: GalleryPhoto[] = [
+  {
+    src: "/images/gallery/main-page2.webp",
+    thumb: "/images/gallery/main-page2-thumb.webp",
+    width: 900,
+    height: 1600,
+    category: "territory",
+    alt: { kk: "Балабақшаның кіреберісі", ru: "Вход в детский сад" },
+  },
+  {
+    src: "/images/gallery/image2.webp",
+    thumb: "/images/gallery/image2-thumb.webp",
+    width: 1600,
+    height: 900,
+    category: "group",
+    alt: { kk: "Топ бөлмесі", ru: "Групповая комната" },
+  },
+  {
+    src: "/images/gallery/image3.webp",
+    thumb: "/images/gallery/image3-thumb.webp",
+    width: 1600,
+    height: 900,
+    category: "group",
+    alt: { kk: "Топ бөлмесі", ru: "Групповая комната" },
+  },
+  {
+    src: "/images/gallery/image1.webp",
+    thumb: "/images/gallery/image1-thumb.webp",
+    width: 900,
+    height: 1599,
+    category: "playroom",
+    alt: { kk: "Ойыншықтар сөресі", ru: "Стеллаж с игрушками" },
+  },
+  {
+    src: "/images/gallery/image7.webp",
+    thumb: "/images/gallery/image7-thumb.webp",
+    width: 1600,
+    height: 900,
+    category: "bedroom",
+    alt: { kk: "Жатын бөлме", ru: "Спальня" },
+  },
+  {
+    src: "/images/gallery/image9.webp",
+    thumb: "/images/gallery/image9-thumb.webp",
+    width: 900,
+    height: 1599,
+    alt: { kk: "Дидактикалық ойындар мен оқу құралдары", ru: "Дидактические игры и учебные пособия" },
+  },
+  {
+    src: "/images/gallery/image11.webp",
+    thumb: "/images/gallery/image11-thumb.webp",
+    width: 1600,
+    height: 900,
+    category: "bedroom",
+    alt: { kk: "Жатын бөлме", ru: "Спальня" },
+  },
+  {
+    src: "/images/gallery/image8.webp",
+    thumb: "/images/gallery/image8-thumb.webp",
+    width: 900,
+    height: 1599,
+    category: "bedroom",
+    alt: { kk: "Жатын бөлме", ru: "Спальня" },
+  },
+  {
+    src: "/images/gallery/image5.webp",
+    thumb: "/images/gallery/image5-thumb.webp",
+    width: 1600,
+    height: 900,
+    alt: { kk: "Балалар үстелдері мен шкафтар", ru: "Детские столики и шкафы" },
+  },
+  {
+    src: "/images/gallery/image122.webp",
+    thumb: "/images/gallery/image122-thumb.webp",
+    width: 1600,
+    height: 900,
+    alt: { kk: "Сүлгі ілгіштері", ru: "Вешалка для полотенец" },
+  },
+  {
+    src: "/images/gallery/image6.webp",
+    thumb: "/images/gallery/image6-thumb.webp",
+    width: 1600,
+    height: 900,
+    alt: { kk: "Медициналық кабинет", ru: "Медицинский кабинет" },
+  },
+  {
+    src: "/images/gallery/image10.webp",
+    thumb: "/images/gallery/image10-thumb.webp",
+    width: 900,
+    height: 1599,
+    alt: { kk: "Қол жуғыш", ru: "Умывальник" },
+  },
+  {
+    src: "/images/gallery/image13.webp",
+    thumb: "/images/gallery/image13-thumb.webp",
+    width: 900,
+    height: 1599,
+    alt: { kk: "Медициналық шкаф", ru: "Медицинский шкаф" },
+  },
+  {
+    src: "/images/gallery/image4.webp",
+    thumb: "/images/gallery/image4-thumb.webp",
+    width: 900,
+    height: 1599,
+    alt: { kk: "Бой өлшегіш", ru: "Ростомер" },
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /* Документы                                                           */

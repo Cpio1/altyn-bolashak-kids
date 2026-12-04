@@ -33,7 +33,8 @@ npm run lint       # ESLint
 ### Добавить фотографии
 
 1. Положите оригиналы в `assets-src/gallery/` (или `assets-src/hero/`, `assets-src/about/`).
-2. Выполните `npm run images` — фото будут сжаты в WebP и сохранены в `public/images/...`,
+2. Выполните `npm run images` — фото будут сжаты в WebP и сохранены в `public/images/...`
+   (для галереи дополнительно создаётся лёгкое превью `-thumb.webp`),
    а в консоли появятся готовые строки с размерами для `config/content.ts`.
 3. Вставьте строки в массив `gallery` (или в `sectionPhotos.hero/about`) и заполните `alt` на двух языках.
 
