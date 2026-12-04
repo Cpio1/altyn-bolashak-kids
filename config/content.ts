@@ -12,21 +12,21 @@ export type Localized = { kk: string; ru: string };
 /* ------------------------------------------------------------------ */
 
 export type GroupTheme = "gold" | "teal" | "green";
-export type GroupDecor = "sun" | "tulip" | "dombra";
+export type GroupDecor = "chick" | "star" | "swallow";
 
 export type Group = {
   id: string;
-  /** Официальное название группы (например «Балапан») — пока не предоставлено. */
-  officialName?: Localized;
+  /** Название группы — одинаковое на обоих языках (не переводится). */
+  name: string;
   ages: Localized;
   theme: GroupTheme;
   decor: GroupDecor;
 };
 
 export const groups: Group[] = [
-  { id: "junior", ages: { kk: "2–3 жас", ru: "2–3 года" }, theme: "gold", decor: "sun" },
-  { id: "middle", ages: { kk: "3–4 жас", ru: "3–4 года" }, theme: "teal", decor: "tulip" },
-  { id: "senior", ages: { kk: "4–5 жас", ru: "4–5 лет" }, theme: "green", decor: "dombra" },
+  { id: "junior", name: "Балапан", ages: { kk: "2–3 жас", ru: "2–3 года" }, theme: "gold", decor: "chick" },
+  { id: "middle", name: "Жұлдыз", ages: { kk: "3–4 жас", ru: "3–4 года" }, theme: "teal", decor: "star" },
+  { id: "senior", name: "Қарлығаш", ages: { kk: "4–5 жас", ru: "4–5 лет" }, theme: "green", decor: "swallow" },
 ];
 
 /* ------------------------------------------------------------------ */

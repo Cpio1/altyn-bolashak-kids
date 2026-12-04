@@ -4,7 +4,8 @@ import { m } from "framer-motion";
 import { groups, type Group, type GroupDecor, type GroupTheme } from "@/config/content";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { cn } from "@/lib/scroll";
-import { Cloud, Dombra, Rainbow, Sparkle, Star, Sun, Tulip } from "@/components/decor/Decor";
+import { Cloud, Sparkle, Star } from "@/components/decor/Decor";
+import { Chick, StarFriend, Swallow } from "@/components/decor/GroupFigures";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -36,28 +37,30 @@ const themes: Record<GroupTheme, { card: string; blob: string; badge: string; ri
   },
 };
 
-/** Small unique illustration per group. */
+/** Small cartoon figurine per group, matching its name. */
 function GroupArt({ decor, size }: { decor: GroupDecor; size: "lg" | "sm" }) {
   const big = size === "lg";
-  if (decor === "sun")
+  if (decor === "chick")
     return (
       <span className="relative block h-full w-full">
-        <Sun className="absolute inset-[8%] h-[84%] w-[84%] transition-transform duration-700 ease-[var(--ease-bounce)] group-hover:rotate-45" />
-        {big ? <Cloud className="absolute -right-3 bottom-1 w-[55%] transition-transform duration-500 group-hover:translate-x-1" /> : null}
+        <span className="anim-bob absolute inset-[6%] block">
+          <Chick className="h-full w-full origin-bottom transition-transform duration-500 ease-[var(--ease-bounce)] group-hover:-rotate-6" />
+        </span>
+        {big ? <Sparkle className="anim-twinkle absolute top-[2%] right-[2%] h-[16%] w-[16%]" color="#F4BE49" /> : null}
       </span>
     );
-  if (decor === "tulip")
+  if (decor === "star")
     return (
       <span className="relative block h-full w-full">
-        <Rainbow className="absolute top-[6%] left-1/2 w-[86%] -translate-x-1/2" />
-        <Tulip className="absolute bottom-[2%] left-1/2 h-[64%] -translate-x-1/2 origin-bottom transition-transform duration-500 ease-[var(--ease-bounce)] group-hover:-rotate-6" />
+        <StarFriend className="absolute inset-[6%] h-[88%] w-[88%] transition-transform duration-700 ease-[var(--ease-bounce)] group-hover:rotate-[18deg]" />
+        <Sparkle className="anim-twinkle absolute top-[4%] left-[4%] h-[18%] w-[18%]" color="#159A9C" />
+        {big ? <Star className="anim-twinkle absolute right-[2%] bottom-[8%] h-[16%] w-[16%]" /> : null}
       </span>
     );
   return (
     <span className="relative block h-full w-full">
-      <Dombra className="absolute top-[4%] left-1/2 h-[92%] -translate-x-1/2 rotate-[18deg] transition-transform duration-500 ease-[var(--ease-bounce)] group-hover:rotate-[6deg]" />
-      <Star className="anim-twinkle absolute top-[8%] left-[10%] h-[26%] w-[26%]" />
-      {big ? <Sparkle className="absolute right-[8%] bottom-[16%] h-[18%] w-[18%]" color="#2c7247" /> : null}
+      {big ? <Cloud className="anim-drift absolute right-[-6%] bottom-[2%] w-[52%] opacity-90" /> : null}
+      <Swallow className="absolute inset-[4%] h-[92%] w-[92%] transition-transform duration-500 ease-[var(--ease-bounce)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:-rotate-6" />
     </span>
   );
 }
@@ -66,8 +69,8 @@ function useGroupText(group: Group) {
   const { t, lang } = useLanguage();
   const generic = t.groups.items[group.id];
   return {
-    name: group.officialName ? group.officialName[lang] : generic.name,
-    sub: group.officialName ? generic.name : null,
+    name: group.name,
+    sub: generic.name,
     text: generic.text,
     ages: group.ages[lang],
   };
@@ -124,7 +127,7 @@ function MobileCard({ group, index }: { group: Group; index: number }) {
             <h3 className="font-display text-[1.18rem] leading-tight font-black text-ink">{name}</h3>
             <span className={cn("rounded-full px-2.5 py-0.5 font-display text-[0.8rem] font-extrabold whitespace-nowrap", th.badge)}>{ages}</span>
           </div>
-          {sub ? <p className="text-[0.8rem] font-semibold text-ink-soft">{sub}</p> : null}
+          {sub ? <p className="hidden text-[0.8rem] font-semibold text-ink-soft sm:block">{sub}</p> : null}
           <p className="mt-1 text-[0.92rem] leading-snug text-ink-soft">{text}</p>
         </div>
       </m.article>
