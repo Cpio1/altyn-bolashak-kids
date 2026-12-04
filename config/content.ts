@@ -1,8 +1,8 @@
 /**
  * Наполняемый контент: группы, фотографии, документы, кружки, меню.
  * Чтобы добавить данные — просто заполните массивы ниже.
- * Пустые разделы (галерея, документы, кружки) автоматически
- * скрываются вместе с пунктом меню.
+ * Пустые разделы (галерея, кружки) автоматически скрываются
+ * вместе с пунктом меню. Раздел документов виден всегда.
  */
 
 export type Localized = { kk: string; ru: string };
@@ -83,24 +83,13 @@ export const gallery: GalleryPhoto[] = [];
 /* Документы                                                           */
 /* ------------------------------------------------------------------ */
 
-export type DocumentKind = "general" | "founding" | "education" | "other";
-
-export type SiteDocument = {
-  id: string;
-  kind: DocumentKind;
-  title: Localized;
-  description?: Localized;
-  /** Google Drive, Облако Mail.ru, другое хранилище или "/documents/file.pdf" */
-  href: string;
-};
-
 /**
- * Пример:
- * { id: "charter", kind: "founding",
- *   title: { kk: "Жарғы", ru: "Устав" },
- *   href: "https://drive.google.com/..." },
+ * Ссылка на общую папку с документами: Google Drive или Облако Mail.ru.
+ * Пример: "https://drive.google.com/drive/folders/..." или "https://cloud.mail.ru/public/...".
+ * Пока ссылка не указана (null), раздел «Құжаттар / Документы» виден,
+ * а кнопка «Открыть документы» неактивна.
  */
-export const documents: SiteDocument[] = [];
+export const documentsFolderUrl: string | null = null;
 
 /* ------------------------------------------------------------------ */
 /* Кружки (раздел скрыт, пока список пуст)                             */

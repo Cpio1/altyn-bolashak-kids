@@ -1,4 +1,4 @@
-import { clubs, documents, gallery } from "./content";
+import { clubs, gallery } from "./content";
 
 export type SectionId =
   | "about"
@@ -16,7 +16,7 @@ export const sectionVisibility: Record<SectionId, boolean> = {
   clubs: clubs.length > 0,
   nutrition: true,
   gallery: gallery.length > 0,
-  documents: documents.length > 0,
+  documents: true,
   contacts: true,
 };
 

@@ -1,4 +1,4 @@
-import type { GalleryCategory, DocumentKind } from "@/config/content";
+import type { GalleryCategory } from "@/config/content";
 import type { SectionId } from "@/config/navigation";
 
 export const kk = {
@@ -125,13 +125,7 @@ export const kk = {
   documents: {
     eyebrow: "Ресми ақпарат",
     title: "Құжаттар",
-    open: "Ашу",
-    kinds: {
-      general: "Балабақша құжаттары",
-      founding: "Құрылтай құжаттары",
-      education: "Білім беру құжаттары",
-      other: "Басқа материалдар",
-    } satisfies Record<DocumentKind, string>,
+    open: "Құжаттарды ашу",
     newTab: "жаңа бетте ашылады",
   },
 
