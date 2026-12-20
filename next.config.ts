@@ -5,10 +5,9 @@ import type { NextConfig } from "next";
  * that works on any static hosting.
  *
  * Base path (sub-folder hosting) comes from NEXT_PUBLIC_BASE_PATH:
- *  - GitHub Pages project site  https://cpio1.github.io/altyn-bolashak-kids/
- *      → "/altyn-bolashak-kids" (set automatically by .github/workflows/deploy.yml)
- *  - Custom domain (e.g. https://altynbolashak.edu.kz) or any host root
- *      → "" (empty) — the workflow detects this automatically.
+ *  - Production, https://altyn-bolashak.edu.kz (or any host root)
+ *      → "" (empty), set in .github/workflows/deploy.yml
+ *  - Hosting in a sub-folder → "/sub-folder"
  * CSS, JS and fonts are prefixed by Next.js; images/icons go through lib/assets.ts.
  */
 function normalizeBasePath(value: string | undefined): string {

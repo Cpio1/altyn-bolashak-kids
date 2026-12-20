@@ -29,11 +29,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      # Returns the site's base path and URL:
-      #   https://cpio1.github.io/altyn-bolashak-kids → base_path "/altyn-bolashak-kids"
-      #   custom domain (e.g. https://altynbolashak.edu.kz) → base_path "" (empty)
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v6
 
       - name: Install dependencies
@@ -42,15 +38,20 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # The site lives at the root of its own domain, so there is no path prefix.
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: https://altyn-bolashak.edu.kz
           NEXT_TELEMETRY_DISABLED: 1
 
       - name: Verify export
         run: |
           touch out/.nojekyll
           test -f out/index.html || { echo "::error::out/index.html was not generated"; exit 1; }
-          echo "Base path: '${{ steps.pages.outputs.base_path }}'"
+          test -d out/_next/static || { echo "::error::out/_next/static is missing"; exit 1; }
+          if grep -rlF "/altyn-bolashak-kids" out; then
+            echo "::error::The files above still use the old /altyn-bolashak-kids prefix"
+            exit 1
+          fi
           ls -la out
 
       - name: Upload artifact
