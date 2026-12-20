@@ -127,7 +127,7 @@ export const kk = {
   documents: {
     eyebrow: "Ресми ақпарат",
     title: "Құжаттар",
-    open: "Құжаттарды ашу",
+    open: "Қарау",
     newTab: "жаңа бетте ашылады",
   },
 

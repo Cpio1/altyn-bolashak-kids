@@ -205,9 +205,10 @@ export const gallery: GalleryPhoto[] = [
  * Ссылка на общую папку с документами: Google Drive или Облако Mail.ru.
  * Пример: "https://drive.google.com/drive/folders/..." или "https://cloud.mail.ru/public/...".
  * Пока ссылка не указана (null), раздел «Құжаттар / Документы» виден,
- * а кнопка «Открыть документы» неактивна.
+ * а кнопка «Қарау / Посмотреть» неактивна.
  */
-export const documentsFolderUrl: string | null = null;
+export const documentsFolderUrl: string | null =
+  "https://drive.google.com/drive/folders/1FBlLKMzK1vdRko1Le5U6xOgcxFXIAb2h?usp=sharing";
 
 /* ------------------------------------------------------------------ */
 /* Кружки (раздел скрыт, пока список пуст)                             */

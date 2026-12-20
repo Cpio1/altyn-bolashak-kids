@@ -126,7 +126,7 @@ export const ru: Dictionary = {
   documents: {
     eyebrow: "Официальная информация",
     title: "Документы",
-    open: "Открыть документы",
+    open: "Посмотреть",
     newTab: "откроется в новой вкладке",
   },
 

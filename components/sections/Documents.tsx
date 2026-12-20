@@ -80,7 +80,7 @@ function OpenButton({ href, className }: { href: string | null; className?: stri
         href={href}
         external
         className={className}
-        ariaLabel={`${t.documents.open} (${t.documents.newTab})`}
+        ariaLabel={`${t.documents.open}: ${t.documents.title} (${t.documents.newTab})`}
         icon={<FolderOpen className="h-5 w-5" aria-hidden="true" />}
       >
         <span className="inline-flex items-center gap-1.5">
