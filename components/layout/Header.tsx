@@ -39,7 +39,7 @@ function HomeLink({ compact = false, onNavigate }: { compact?: boolean; onNaviga
       className="group flex min-h-11 min-w-0 items-center gap-2.5 rounded-2xl pr-2"
     >
       <LogoMark className={cn("transition-transform duration-500 ease-[var(--ease-bounce)] group-hover:-rotate-12 group-active:scale-90", compact ? "h-9 w-9 min-[390px]:h-10 min-[390px]:w-10" : "h-11 w-11")} />
-      <span className="flex min-w-0 flex-col leading-none">
+      <span className={cn("min-w-0 flex-col leading-none", compact ? "flex" : "hidden xl:flex")}>
         <span
           className={cn(
             "font-display font-extrabold text-ink",
@@ -64,7 +64,7 @@ function DesktopHeader({ active, onNavigate }: { active: string | null; onNaviga
         <HomeLink onNavigate={onNavigate} />
 
         <nav aria-label="Main" className="mx-auto">
-          <ul className="flex items-center gap-0.5 xl:gap-1.5">
+          <ul className="flex items-center gap-0 xl:gap-0.5">
             {navItems.map((id) => {
               const isActive = active === id;
               return (
@@ -77,7 +77,7 @@ function DesktopHeader({ active, onNavigate }: { active: string | null; onNaviga
                       onNavigate(id);
                     }}
                     className={cn(
-                      "relative flex h-11 items-center rounded-full px-3 font-display text-[0.97rem] font-bold whitespace-nowrap transition-colors xl:px-4",
+                      "relative flex h-11 items-center rounded-full px-2 font-display text-[0.9rem] font-bold whitespace-nowrap transition-colors xl:px-2.5 xl:text-[0.97rem]",
                       isActive ? "bg-teal-50 text-teal-700" : "text-ink hover:bg-white hover:text-teal-700",
                     )}
                   >

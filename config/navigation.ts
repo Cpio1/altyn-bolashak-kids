@@ -6,6 +6,7 @@ export type SectionId =
   | "clubs"
   | "nutrition"
   | "gallery"
+  | "parents"
   | "documents"
   | "contacts";
 
@@ -16,11 +17,12 @@ export const sectionVisibility: Record<SectionId, boolean> = {
   clubs: clubs.length > 0,
   nutrition: true,
   gallery: gallery.length > 0,
+  parents: true,
   documents: true,
   contacts: true,
 };
 
-const order: SectionId[] = ["about", "groups", "clubs", "nutrition", "gallery", "documents", "contacts"];
+const order: SectionId[] = ["about", "groups", "clubs", "nutrition", "gallery", "parents", "documents", "contacts"];
 
 /** Пункты меню. «Басты бет» не нужен — главная открывается по логотипу. */
 export const navItems: SectionId[] = order.filter((id) => sectionVisibility[id]);
